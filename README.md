@@ -82,6 +82,7 @@ Inside your path folder:
 
 - Open any `index.html` by double-clicking it. There is nothing to install and no server to run.
 - Each baseline has a **Load 19:10** switch. It swaps in the twist. Leave it alone until step 9.
+- Each time is its own snapshot of the evening, so switching redraws the screen from that time's data. Anything you accepted, approved or declined is cleared, in both directions. The screens don't save choices.
 - Leave `baseline/` as it is. Build in `version-a/` and `version-b/` so you can open all three side by side.
 - The screens read `data/*.js`. Those files are copies of the JSON beside them. Leave the data as it is.
 

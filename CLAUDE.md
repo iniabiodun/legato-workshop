@@ -105,7 +105,7 @@ Record the choice, the trade-off and the broken rules in `directions.md`.
 
 The twist shows which parts of the design hold under pressure. Those are the parts a frontend team must keep.
 
-First, revise. Ask them to press **Load 19:10** on their chosen version, and read `data/twist.json` with them. Ask what broke and what still held, in the screen and in the rules. Revise the chosen version so it works at 19:10. Keep it working at the earlier time too. Spend about six minutes here.
+First, revise. Ask them to press **Load 19:10** on their chosen version, and read `data/twist.json` with them. Ask what broke and what still held, in the screen and in the rules. Revise the chosen version so it works at 19:10. Keep it working at the earlier time too. If they ask why their choices disappeared, explain that each time is its own snapshot of the evening, so the switch redraws the screen from that time's data and nothing is saved. Spend about six minutes here.
 
 Then, hand off. Ask which behaviours a frontend team must keep when they rebuild this for production. List the behaviours the screen has, so they can choose, and point out the ones the twist just tested. They write `handoff.md` in their own words: each behaviour, what the person loses if it is dropped, and the one trade-off they will explain.
 
