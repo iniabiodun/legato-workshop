@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legato: customer baseline</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 390px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 18px; }
+  h2 { font-size: 15px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { border: 1px solid #000; padding: 4px; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+
+<!-- Baseline: a working first version built straight from the data. Leave it as it is and build in version-a/ and version-b/. -->
+
+<h1>Flight AV 418 cancelled</h1>
+<p id="booking"></p>
+<p>Time: <span id="clock"></span> <button id="twist">Load 19:10</button></p>
+
+<h2>Alternatives</h2>
+<table>
+  <thead><tr><th>Service</th><th>Departs</th><th>Arrives</th><th>Status</th><th></th></tr></thead>
+  <tbody id="alternatives"></tbody>
+</table>
+
+<h2>Hotels</h2>
+<table>
+  <thead><tr><th>Hotel</th><th>Price</th><th>Status</th><th></th></tr></thead>
+  <tbody id="hotels"></tbody>
+</table>
+
+<script src="../../data/disruption.js"></script>
+<script src="../../data/twist.js"></script>
+<script>
+  const disruption = window.LEGATO.disruption;
+  const twist = window.LEGATO.twist;
+  const hanna = disruption.featured_traveller;
+
+  let showTwist = false;
+  let choices = {}; // id -> "Accepted" or "Pending approval"
+
+  function el(tag, text) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function actionCell(id, action) {
+    const cell = el("td");
+    if (choices[id]) return cell;
+    if (action) {
+      const button = el("button", action);
+      button.onclick = () => {
+        choices[id] = action === "Accept" ? "Accepted" : "Pending approval";
+        render();
+      };
+      cell.append(button);
+    }
+    return cell;
+  }
+
+  // Status of each alternative for Hanna at 18:06.
+  function statusAt1806(alt) {
+    if (alt.id === hanna.oleg_proposal.alternative) {
+      return { text: "Held until " + hanna.oleg_proposal.held_until, action: "Accept" };
+    }
+    if (alt.zone === 3) return { text: "Not available (" + alt.rule + ")" };
+    const option = hanna.other_options_at_18_06.find(o => o.alternative === alt.id);
+    if (option && option.status.startsWith("Full")) return { text: "Full" };
+    if (alt.zone === 2) return { text: "Needs approval", action: "Request" };
+    return { text: "Available", action: "Accept" };
+  }
+
+  // Status of each alternative for Hanna at 19:10.
+  function statusAt1910(alt, seats) {
+    if (alt.zone === 3) return { text: "Not available (" + alt.rule + ")" };
+    if (seats.withdrawn) return { text: "Withdrawn" };
+    if (seats.seats_free === 0) return { text: "Full" };
+    if (alt.zone === 2) return { text: "Needs approval", action: "Request" };
+    return { text: "Available", action: "Accept" };
+  }
+
+  function render() {
+    document.getElementById("booking").textContent =
+      "Booking " + hanna.booking_reference + ": " + hanna.party.map(p => p.name).join(", ");
+    document.getElementById("clock").textContent = showTwist ? twist.time : disruption.oleg.first_offers_sent_at;
+    document.getElementById("twist").textContent = showTwist ? "Back to 18:06" : "Load 19:10";
+
+    const seatsNow = showTwist ? twist.seats_tonight.concat(twist.seats_tomorrow) : null;
+    const altBody = document.getElementById("alternatives");
+    altBody.replaceChildren();
+    for (const alt of disruption.alternatives) {
+      let status;
+      if (showTwist) {
+        const seats = seatsNow.find(s => s.alternative === alt.id);
+        if (!seats) continue;
+        status = statusAt1910(alt, seats);
+      } else {
+        status = statusAt1806(alt);
+      }
+      const row = el("tr");
+      row.append(
+        el("td", alt.mode + ", " + alt.operator + " " + alt.number + ", " + alt.class),
+        el("td", alt.departs + " " + alt.from),
+        el("td", alt.arrives + " " + alt.to),
+        el("td", choices[alt.id] || status.text),
+        actionCell(alt.id, status.action)
+      );
+      altBody.append(row);
+    }
+
+    const hotelBody = document.getElementById("hotels");
+    hotelBody.replaceChildren();
+    const hotels = showTwist ? twist.hotels : disruption.hotels;
+    for (const hotel of hotels) {
+      let status;
+      if (hotel.rooms_free === 0) status = { text: "Sold out" };
+      else if (hotel.zone === 2) status = { text: "Needs approval", action: "Request" };
+      else status = { text: "Available", action: "Accept" };
+      const row = el("tr");
+      row.append(
+        el("td", hotel.name),
+        el("td", "€" + hotel.price_per_room_eur),
+        el("td", choices[hotel.id] || status.text),
+        actionCell(hotel.id, status.action)
+      );
+      hotelBody.append(row);
+    }
+  }
+
+  document.getElementById("twist").onclick = () => {
+    showTwist = !showTwist;
+    choices = {};
+    render();
+  };
+
+  render();
+</script>
+</body>
+</html>

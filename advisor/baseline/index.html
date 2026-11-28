@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legato: advisor baseline</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 16px; }
+  h1 { font-size: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid #000; padding: 4px 6px; text-align: left; vertical-align: top; }
+</style>
+</head>
+<body>
+
+<!-- Baseline: a working first version built straight from the data. Leave it as it is and build in version-a/ and version-b/. -->
+
+<h1>Approval queue: AV 418</h1>
+<p id="advisor"></p>
+<p>Time: <span id="clock"></span> <button id="twist">Load 19:10</button></p>
+<p>Open requests: <span id="open"></span></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Received</th><th>Traveller</th><th>Party</th><th>Type</th><th>Rule</th>
+      <th>Request</th><th>Amount</th><th>Limit</th><th>Over</th><th>Oleg</th><th>Status</th><th></th>
+    </tr>
+  </thead>
+  <tbody id="queue"></tbody>
+</table>
+
+<script src="../../data/queue.js"></script>
+<script src="../../data/twist.js"></script>
+<script>
+  const queue = window.LEGATO.queue;
+  const twist = window.LEGATO.twist;
+
+  let showTwist = false;
+  let decisions = {}; // id -> "Approved" or "Declined"
+
+  function el(tag, text) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function euro(amount) {
+    return amount === null || amount === undefined ? "" : "€" + amount;
+  }
+
+  function requestsNow() {
+    if (!showTwist) return queue.requests;
+    const now = twist.advisor_path.queue_now;
+    const carried = queue.requests.filter(r => now.carried_over_ids.includes(r.id));
+    return carried.concat(now.requests);
+  }
+
+  function render() {
+    const requests = requestsNow();
+    document.getElementById("advisor").textContent = "Advisor: " + queue.advisor;
+    document.getElementById("clock").textContent = showTwist ? twist.time : "18:27";
+    document.getElementById("twist").textContent = showTwist ? "Back to 18:27" : "Load 19:10";
+    document.getElementById("open").textContent = requests.filter(r => !decisions[r.id]).length;
+
+    const body = document.getElementById("queue");
+    body.replaceChildren();
+    for (const request of requests) {
+      const party = request.party.adults + " adult" + (request.party.adults > 1 ? "s" : "") +
+        (request.party.children ? ", " + request.party.children + " child" + (request.party.children > 1 ? "ren" : "") : "");
+
+      const actions = el("td");
+      if (!decisions[request.id]) {
+        const approve = el("button", "Approve");
+        approve.disabled = request.zone === 3;
+        approve.onclick = () => { decisions[request.id] = "Approved"; render(); };
+        const decline = el("button", "Decline");
+        decline.onclick = () => { decisions[request.id] = "Declined"; render(); };
+        actions.append(approve, " ", decline);
+      }
+
+      const row = el("tr");
+      row.append(
+        el("td", request.id),
+        el("td", request.received),
+        el("td", request.traveller),
+        el("td", party),
+        el("td", request.type),
+        el("td", request.rule),
+        el("td", request.requested.summary),
+        el("td", euro(request.requested.amount_eur)),
+        el("td", euro(request.policy_limit_eur)),
+        el("td", euro(request.over_limit_eur)),
+        el("td", request.oleg.recommendation),
+        el("td", decisions[request.id] || "Open"),
+        actions
+      );
+      body.append(row);
+    }
+  }
+
+  document.getElementById("twist").onclick = () => {
+    showTwist = !showTwist;
+    decisions = {};
+    render();
+  };
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legato. Every leg, joined.</title>
+<style>
+  @font-face {
+    font-family: "Geist";
+    src: url("fonts/Geist-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: "Geist Serif";
+    src: url("fonts/GeistSerif-Regular.woff2") format("woff2");
+    font-weight: 400;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #EFEDE6;
+    color: #16181D;
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* Navigation */
+  .nav {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1120px; margin: 0 auto; padding: 22px 28px;
+  }
+  .nav img { height: 36px; width: auto; display: block; }
+  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav li a { color: #F4F2EC; text-decoration: none; font-size: 14px; opacity: 0.85; }
+  .pill {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+  }
+  .pill.light { background: #F4F2EC; color: #16181D; }
+  .pill.dark { background: #16181D; color: #F4F2EC; }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 720px; padding: 190px 0 250px;
+    color: #F4F2EC;
+    background:
+      radial-gradient(120% 60% at 78% 104%, rgba(240, 190, 130, 0.85) 0%, rgba(240, 190, 130, 0) 60%),
+      radial-gradient(90% 50% at 12% 100%, rgba(196, 132, 110, 0.55) 0%, rgba(196, 132, 110, 0) 65%),
+      linear-gradient(180deg, #141C33 0%, #25324F 38%, #55647D 66%, #A9A6A6 86%, #D9BC9A 100%);
+  }
+  .hero svg.line { position: absolute; left: 0; right: 0; bottom: 44px; width: 100%; height: auto; }
+  .hero .wrap { position: relative; }
+  .hero h1 {
+    font-family: "Geist Serif", Georgia, serif; font-weight: 400;
+    font-size: clamp(52px, 8.4vw, 104px); line-height: 0.94; letter-spacing: -0.035em;
+    margin: 0 0 28px; max-width: 11ch;
+  }
+  .hero p { font-size: 19px; max-width: 44ch; margin: 0 0 32px; opacity: 0.92; }
+
+  /* Figures */
+  .figures { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid rgba(22, 24, 29, 0.14); }
+  .figures div { padding: 34px 24px 30px 0; }
+  .figures div + div { padding-left: 24px; border-left: 1px solid rgba(22, 24, 29, 0.14); }
+  .figures strong {
+    display: block; font-family: "Geist Serif", Georgia, serif; font-weight: 400;
+    font-size: 44px; line-height: 1; letter-spacing: -0.03em;
+  }
+  .figures span { display: block; margin-top: 10px; font-size: 13px; color: #5A5C61; }
+
+  /* Sections */
+  section.block { padding: 96px 0; border-bottom: 1px solid rgba(22, 24, 29, 0.14); }
+  .split { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center; }
+  .split.flip { grid-template-columns: 6fr 5fr; }
+  .split.flip > .text { order: 2; }
+  .label { font-size: 13px; color: #5A5C61; margin: 0 0 18px; }
+  h2 {
+    font-family: "Geist Serif", Georgia, serif; font-weight: 400;
+    font-size: clamp(36px, 4.4vw, 54px); line-height: 1.02; letter-spacing: -0.03em;
+    margin: 0 0 24px;
+  }
+  .block p { margin: 0 0 18px; color: #3A3C41; max-width: 46ch; }
+  .block p:last-child { margin-bottom: 0; }
+
+  /* Product snippets */
+  .panel {
+    position: relative; overflow: hidden;
+    border-radius: 28px; min-height: 500px; padding: 56px 28px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .panel.dusk {
+    background:
+      radial-gradient(110% 55% at 80% 108%, rgba(240, 190, 130, 0.9) 0%, rgba(240, 190, 130, 0) 62%),
+      radial-gradient(80% 45% at 8% 104%, rgba(196, 132, 110, 0.6) 0%, rgba(196, 132, 110, 0) 66%),
+      linear-gradient(180deg, #1A2440 0%, #33415F 42%, #6B778B 70%, #B9AFA8 90%, #DDBF9C 100%);
+  }
+  .panel.dawn {
+    background:
+      radial-gradient(100% 50% at 20% 108%, rgba(244, 196, 160, 0.95) 0%, rgba(244, 196, 160, 0) 60%),
+      radial-gradient(70% 40% at 92% 100%, rgba(226, 158, 140, 0.55) 0%, rgba(226, 158, 140, 0) 66%),
+      linear-gradient(180deg, #5E7396 0%, #8FA0B8 40%, #C3C6CC 68%, #E8D2BC 100%);
+  }
+  .panel.night {
+    background:
+      radial-gradient(60% 30% at 50% 110%, rgba(232, 170, 110, 0.75) 0%, rgba(232, 170, 110, 0) 70%),
+      radial-gradient(90% 60% at 100% 0%, rgba(70, 92, 140, 0.55) 0%, rgba(70, 92, 140, 0) 60%),
+      linear-gradient(180deg, #0E1426 0%, #18223C 50%, #2C3A58 82%, #5B5E73 100%);
+  }
+
+  .bubble {
+    position: relative; display: flex; gap: 12px; align-items: flex-start;
+    background: #FBF9F2; color: #16181D;
+    border-radius: 30px; padding: 16px 22px 18px 16px;
+    box-shadow: 0 18px 40px rgba(14, 20, 38, 0.22);
+  }
+  .bubble.traveller { margin-left: 20%; z-index: 1; }
+  .bubble.oleg { margin-right: 10%; margin-top: -10px; }
+  .bubble.oleg.first { margin-top: 0; }
+  .bubble.traveller.after { margin-top: -10px; margin-left: 30%; }
+  .avatar {
+    flex: none; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 13px; font-weight: 600;
+  }
+  .avatar.person { background: #E9D2BE; color: #7A4428; }
+  .avatar.agent { background: #16181D; }
+  .avatar.agent img { width: 22px; height: auto; display: block; filter: invert(1) brightness(1.6); }
+  .who { font-size: 14px; font-weight: 500; margin: 1px 0 3px; }
+  .traveller .who { color: #A9552F; }
+  .oleg .who { color: #2E4A7A; }
+  .say { font-family: "Geist Serif", Georgia, serif; font-size: 19px; line-height: 1.28; letter-spacing: -0.01em; margin: 0; color: #16181D; max-width: none; }
+  .body { flex: 1; min-width: 0; }
+
+  .steps { list-style: none; margin: 14px 0 0; padding: 6px 14px; border: 1px solid #E4E1D6; border-radius: 16px; }
+  .steps li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; color: #16181D; }
+  .steps li + li { border-top: 1px solid #EEEBE1; }
+  .steps .dot {
+    flex: none; width: 18px; height: 18px; border-radius: 50%;
+    background: #16181D; display: grid; place-items: center;
+  }
+  .steps .dot::after { content: ""; width: 8px; height: 4px; border-left: 1.5px solid #FBF9F2; border-bottom: 1.5px solid #FBF9F2; transform: rotate(-45deg) translateY(-1px); }
+  .steps .when { margin-left: auto; color: #6A6C70; font-size: 13px; white-space: nowrap; }
+
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .choice { border: 1px solid #E4E1D6; border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+  .choice strong { display: block; font-weight: 600; margin-bottom: 2px; }
+  .choice span { color: #5A5C61; font-size: 13px; }
+  .choice.picked { border-color: #16181D; box-shadow: inset 0 0 0 1px #16181D; }
+
+  /* Snippet motion. Without JavaScript, or with reduced motion, everything is simply visible. */
+  .js .panel .bubble, .js .panel .steps li, .js .panel .choice { opacity: 0; transform: translateY(10px); }
+  .js .panel .steps .dot { background: #D9D5C8; }
+  .js .panel .steps .dot::after { opacity: 0; }
+  .js .panel .choice.picked { border-color: #E4E1D6; box-shadow: none; }
+  .js .panel.play .bubble { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .js .panel.play .bubble:nth-of-type(1) { animation-delay: 0.3s; }
+  .js .panel.play .bubble:nth-of-type(2) { animation-delay: 1.5s; }
+  .js .panel.play .bubble:nth-of-type(3) { animation-delay: 5.2s; }
+  .js .panel.play .bubble.after { animation-delay: 6.2s; }
+  .js .panel.play .steps li, .js .panel.play .choice { animation: rise 0.4s ease forwards; }
+  .js .panel.play .steps li:nth-child(1), .js .panel.play .choice:nth-child(1) { animation-delay: 2.2s; }
+  .js .panel.play .steps li:nth-child(2), .js .panel.play .choice:nth-child(2) { animation-delay: 2.5s; }
+  .js .panel.play .steps li:nth-child(3) { animation-delay: 2.8s; }
+  .js .panel.play .steps li:nth-child(4) { animation-delay: 3.1s; }
+  .js .panel.play .steps .dot { animation: fill 0.3s ease forwards; }
+  .js .panel.play .steps .dot::after { animation: show 0.3s ease forwards; }
+  .js .panel.play .steps li:nth-child(1) .dot, .js .panel.play .steps li:nth-child(1) .dot::after { animation-delay: 3.3s; }
+  .js .panel.play .steps li:nth-child(2) .dot, .js .panel.play .steps li:nth-child(2) .dot::after { animation-delay: 4.0s; }
+  .js .panel.play .steps li:nth-child(3) .dot, .js .panel.play .steps li:nth-child(3) .dot::after { animation-delay: 4.7s; }
+  .js .panel.play .steps li:nth-child(4) .dot, .js .panel.play .steps li:nth-child(4) .dot::after { animation-delay: 5.4s; }
+  .js .panel.play .choice.picked { animation: rise 0.4s ease 2.5s forwards, pick 0.3s ease 6.2s forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes fill { to { background: #16181D; } }
+  @keyframes show { to { opacity: 1; } }
+  @keyframes pick { to { border-color: #16181D; box-shadow: inset 0 0 0 1px #16181D; } }
+  @media (prefers-reduced-motion: reduce) {
+    .js .panel .bubble, .js .panel .steps li, .js .panel .choice { opacity: 1; transform: none; animation: none !important; }
+    .js .panel .steps .dot { background: #16181D; animation: none !important; }
+    .js .panel .steps .dot::after { opacity: 1; animation: none !important; }
+    .js .panel .choice.picked { border-color: #16181D; box-shadow: inset 0 0 0 1px #16181D; }
+  }
+
+  /* Name */
+  .story { background: #16181D; color: #F4F2EC; border-bottom: 0; }
+  .story .split { align-items: start; }
+  .story .label { color: rgba(244, 242, 236, 0.6); }
+  .story p { color: rgba(244, 242, 236, 0.82); max-width: 50ch; }
+  .story .line-quote {
+    font-family: "Geist Serif", Georgia, serif; font-size: 30px; line-height: 1.15;
+    letter-spacing: -0.02em; color: #F4F2EC; margin-top: 30px;
+  }
+
+  .close { text-align: center; padding: 120px 0; border-bottom: 0; }
+  .close h2 { margin-bottom: 14px; }
+  .close p { margin: 0 auto 30px; }
+
+  footer { padding: 28px 0 40px; font-size: 13px; color: #5A5C61; border-top: 1px solid rgba(22, 24, 29, 0.14); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+  @media (max-width: 820px) {
+    .nav ul { display: none; }
+    .hero { min-height: 600px; padding: 150px 0 130px; }
+    .figures { grid-template-columns: repeat(2, 1fr); }
+    .figures div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .figures div:nth-child(n+3) { border-top: 1px solid rgba(22, 24, 29, 0.14); }
+    .split { grid-template-columns: 1fr; gap: 36px; }
+    .split.flip { grid-template-columns: 1fr; }
+    .split.flip > .text { order: 0; }
+    section.block { padding: 72px 0; }
+    .panel { min-height: 0; padding: 36px 14px 64px; border-radius: 22px; }
+    .bubble.traveller { margin-left: 8%; }
+    .bubble.traveller.after { margin-left: 14%; }
+    .bubble.oleg { margin-right: 4%; }
+    .say { font-size: 17px; }
+    .choices { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="nav">
+    <a href="#"><img src="logo-light.svg" alt="Legato"></a>
+    <ul>
+      <li><a href="#breaks">When a leg breaks</a></li>
+      <li><a href="#oleg">Oleg</a></li>
+      <li><a href="#name">Our name</a></li>
+    </ul>
+    <a class="pill light" href="#talk">Talk to us</a>
+  </nav>
+
+  <svg class="line" viewBox="0 0 1200 140" fill="none" aria-hidden="true">
+    <path d="M90 120 Q600 -40 1110 120" stroke="#F4F2EC" stroke-opacity="0.6" stroke-width="1.5"/>
+    <circle cx="90" cy="120" r="5" fill="#F4F2EC"/>
+    <circle cx="1110" cy="120" r="5" fill="#F4F2EC"/>
+  </svg>
+
+  <div class="wrap">
+    <h1>Getting you there, legato.</h1>
+    <p>A cancelled flight, a delayed train or a ferry held in port should not end your trip. Oleg watches every leg and steps in the moment one breaks.</p>
+    <a class="pill light" href="#breaks">Meet Oleg</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="figures">
+      <div><strong>4</strong><span>Ways to travel: air, rail, sea and road</span></div>
+      <div><strong>38</strong><span>Operators who work with us</span></div>
+      <div><strong>2.4m</strong><span>Journeys put back together this year</span></div>
+      <div><strong>7 min</strong><span>From bad news to a new plan, most days</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="breaks">
+    <div class="wrap split">
+      <div class="text">
+        <p class="label">When a leg breaks</p>
+        <h2>Sometimes a leg breaks. Oleg is already on it.</h2>
+        <p>Most trips are more than one ticket. A train to the port, a ferry, a coach at the other end. When one part goes wrong, the rest tend to follow.</p>
+        <p>Oleg watches every leg of yours. By the time you have looked up at the departures board, there is usually a new plan on your phone.</p>
+      </div>
+      <div class="panel dusk">
+        <div class="bubble oleg first">
+          <div class="avatar agent"><img src="mark.svg" alt=""></div>
+          <div class="body">
+            <p class="who">Oleg</p>
+            <p class="say">Maren, the 14:10 ferry isn't sailing. The wind's too strong. I've moved you to the 19:45 and kept your cabin.</p>
+            <ul class="steps">
+              <li><span class="dot"></span>Ferry moved to 19:45</li>
+              <li><span class="dot"></span>Same cabin, same deck</li>
+              <li><span class="dot"></span>Lunch is on us</li>
+              <li><span class="dot"></span>Your hotel knows you'll be late</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bubble traveller after">
+          <div class="avatar person">MH</div>
+          <div class="body">
+            <p class="who">Maren Holt</p>
+            <p class="say">I hadn't even seen the board yet. Thank you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="oleg">
+    <div class="wrap split flip">
+      <div class="text">
+        <p class="label">Oleg</p>
+        <h2>The fastest way home isn't always yours.</h2>
+        <p>You might have a child asleep on your shoulder. Or a cello. Or a dinner you would rather miss than turn up to wrecked.</p>
+        <p>Oleg can't see any of that in a booking, so Oleg asks. One question, then the route that suits you.</p>
+      </div>
+      <div class="panel dawn">
+        <div class="bubble traveller">
+          <div class="avatar person">TR</div>
+          <div class="body">
+            <p class="who">Tomás Reyes</p>
+            <p class="say">We've been stuck outside Cologne for an hour. I'm going to miss my flight, aren't I?</p>
+          </div>
+        </div>
+        <div class="bubble oleg">
+          <div class="avatar agent"><img src="mark.svg" alt=""></div>
+          <div class="body">
+            <p class="who">Oleg</p>
+            <p class="say">You are, sorry. There are two good ways to still get there. Which matters more to you?</p>
+            <div class="choices">
+              <div class="choice"><strong>Be there tonight</strong><span>Night train at 22:34. You'd sit up, and arrive at 06:07.</span></div>
+              <div class="choice picked"><strong>Arrive rested</strong><span>A hotel tonight, then the 07:00 flight. Both on us.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="people">
+    <div class="wrap split">
+      <div class="text">
+        <p class="label">Our advisors</p>
+        <h2>When it takes a person, you get one.</h2>
+        <p>Some things Oleg can't agree to alone. A sleeper cabin. A hotel that costs more than we planned for. A taxi halfway across the country.</p>
+        <p>Those go to one of our advisors, a real person on shift tonight. Oleg tells you who is deciding and when you will hear. Whatever you already have stays yours while you wait.</p>
+      </div>
+      <div class="panel night">
+        <div class="bubble traveller">
+          <div class="avatar person">AO</div>
+          <div class="body">
+            <p class="who">Adaeze Obi</p>
+            <p class="say">Any chance of a cabin on the night train? My dad's with me and he's 81.</p>
+          </div>
+        </div>
+        <div class="bubble oleg">
+          <div class="avatar agent"><img src="mark.svg" alt=""></div>
+          <div class="body">
+            <p class="who">Oleg</p>
+            <p class="say">That one needs a yes from a colleague, so I've asked Mirjam. You'll hear by 19:10. Your seats are safe until then.</p>
+            <ul class="steps">
+              <li><span class="dot"></span>Asked Mirjam, advisor<span class="when">18:52</span></li>
+              <li><span class="dot"></span>Your two seats, still held<span class="when">18:52</span></li>
+              <li><span class="dot"></span>Cabin 14 is yours<span class="when">19:04</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block story" id="name">
+    <div class="wrap split">
+      <div class="text">
+        <p class="label">Our name</p>
+        <h2>Legato.</h2>
+      </div>
+      <div>
+        <p>In music, legato means you play the notes joined up, with no gaps between them. On the page it is a single curved line, drawn over the notes it ties together.</p>
+        <p>That is the job. A journey is a run of legs, and we keep them joined.</p>
+        <p>Our mark is that same curve, drawn between two stops.</p>
+        <p>And Oleg? Shuffle the letters of our name and Oleg is in there.</p>
+        <p class="line-quote">Oleg, at every leg.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block close" id="talk">
+    <div class="wrap">
+      <h2>Get them home.</h2>
+      <p>Run a railway, an airline, a ferry line or a coach network? We would like to hear from you.</p>
+      <a class="pill dark" href="#">Talk to us</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Legato is a fictional company created for a design workshop. Its people, figures and partners are invented.</span>
+    <span>Set in Geist Serif and Geist.</span>
+  </div>
+</footer>
+
+<script>
+  // Play each product snippet when it scrolls into view, then loop it.
+  document.documentElement.classList.add("js");
+  function play(panel) {
+    panel.classList.remove("play");
+    void panel.offsetWidth;
+    panel.classList.add("play");
+  }
+  const seen = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.target.dataset.started) continue;
+      entry.target.dataset.started = "yes";
+      play(entry.target);
+      setInterval(() => play(entry.target), 12000);
+    }
+  }, { threshold: 0.35 });
+  document.querySelectorAll(".panel").forEach(panel => seen.observe(panel));
+</script>
+</body>
+</html>

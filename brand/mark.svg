@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 44" width="64" height="44" role="img" aria-label="Legato mark">
+  <title>Legato mark</title>
+  <g fill="#16181D">
+    <path d="M6 25 Q32 -9 58 25 Q32 -1 6 25 Z"/><circle cx="6" cy="33" r="4"/><circle cx="58" cy="33" r="4"/>
+  </g>
+</svg>

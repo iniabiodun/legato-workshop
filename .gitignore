@@ -19,3 +19,7 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Facilitator material and archives stay out of the participant repo
+legato-all/
+*.zip
